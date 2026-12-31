@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "JSOMTECH Behance Draft Helper",
+  "version": "1.2.0",
+  "description": "Companion extension for local JSOMTECH MEDIA ARCHIVE: 1-click auto-fills prepared case study images, Retina cover, title, and tags into your logged-in Behance editor without ever clicking final Publish.",
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.behance.net/portfolio/editor*",
+        "https://www.behance.net/gallery/*"
+      ],
+      "js": ["page_hook.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.behance.net/portfolio/editor*",
+        "https://www.behance.net/gallery/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
